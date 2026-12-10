@@ -1,0 +1,14 @@
+name: Build Loader
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile SO
+        run: |
+          $ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++ -shared -fPIC loader.cpp -o libmyloader.so -llog
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libmyloader
+          path: libmyloader.so
